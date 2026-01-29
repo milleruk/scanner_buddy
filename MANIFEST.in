@@ -1,0 +1,6 @@
+include LICENSE
+include README.md
+recursive-include scanner_buddy *.py
+recursive-include scanner_buddy/static *
+recursive-include scanner_buddy/templates *
+

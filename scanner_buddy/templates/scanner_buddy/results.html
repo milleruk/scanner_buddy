@@ -1,0 +1,47 @@
+{% extends 'scanner_buddy/base.html' %}
+{% load i18n %}
+{% load humanize %}
+
+{% block details %}  
+
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title">Results</h3>            
+        </div>
+        <div class="panel-body" style="min-height: 100px;">  
+            <div>
+                <label class="text-css">Bookmarks to delete:</label><br>
+                <div class="wrapper-results-css">
+                    <ul>
+                    {% for bookmark in gone %}
+                        <li>{{bookmark}}</li>
+                    {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            <div>
+                <label class="text-css">Sigs to scan:</label><br>
+                <div class="wrapper-results-css">
+                    <ul>
+                    {% for sig in unscanned %}
+                        <li>{{sig}}</li>
+                    {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            <input type="button" class="submit-css" onclick="window.history.go(-1)" value="Back to Filter input »">
+        </div>
+    </div>
+    
+{% endblock %}
+
+{% block extra_javascript %}    
+{% endblock %}
+
+{% block extra_css %}    
+{% endblock %}
+
+{% block extra_script %}    
+{% endblock %}

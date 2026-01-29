@@ -1,0 +1,118 @@
+{% extends 'scanner_buddy/base.html' %}
+{% load i18n %}
+{% load humanize %}
+
+{% block details %}
+
+<div>
+        <div class="card mb-3">
+            <div class="card-header">
+                <div class="card-title mb-0">
+                    {% translate "Current Month Leaderboard Results" %}
+                </div>
+            </div>	
+	<div class="card-body">
+<table class="table">
+                        <tbody><tr>
+                            <th class="text-center">#</th>
+							<th class="text-center">Portrait</th>
+                            <th class="text-center">Character</th>
+							<th class="text-center">Corp</th>
+                            <th class="text-center">Days Probed For</th>
+                            <th class="text-center">Total Book Marks Added</th>
+
+                        </tr>
+                            {% for character, details in current_month_leaderboard.items %}
+                            <tr>
+                                <td class="text-center">{{ forloop.counter }}</td>
+                                <td class="text-center">
+                                    <img src="https://images.evetech.net/characters/{{ character.character_id }}/portrait?size=32" class="img-circle">
+                                </td>
+                                <td class="text-center">
+                                    <a href="#" target="_blank">
+                                        {{ character }}
+                                    </a>
+                                </td>
+                                <td class="text-center">
+                                    <a href="http://evemaps.dotlan.net/corp/{{ character.corporation_id }}" target="_blank">
+                                        {{ character.corporation_name }}
+                                    </a>
+                                </td>
+                                <td class="text-center">
+                                    {{ details.days }}
+                                    </a>
+                                </td>                     
+                                <td class="text-center">{{ details.probed }}
+								</td>
+                            </tr>  
+					    {% endfor %}			
+                        </tbody>
+                    </table>
+            </div>
+        </div>
+
+		
+</div>
+
+
+<div>
+        <div class="card mb-3">
+            <div class="card-header">
+                <div class="card-title mb-0">
+                    {% translate "Hall Of Fame Results" %}
+                </div>
+            </div>	
+	<div class="card-body">
+<table class="table">
+                    <tbody><tr>
+                        <th class="text-center">#</th>
+                        <th class="text-center">Portrait</th>
+                        <th class="text-center">Character</th>
+                        <th class="text-center">Corp</th>
+                        <th class="text-center">Days Probed For</th>
+                        <th class="text-center">Total Book Marks Added</th>
+
+                    </tr>
+                        {% for character, details in hall_of_fame.items %}
+                        <tr>
+                            <td class="text-center">{{ forloop.counter }}</td>
+                            <td class="text-center">
+                                <img src="https://images.evetech.net/characters/{{ character.character_id }}/portrait?size=32" class="img-circle">
+                            </td>
+                            <td class="text-center">
+                                <a href="#" target="_blank">
+                                    {{ character }}
+                                </a>
+                            </td>
+                            <td class="text-center">
+                                <a href="http://evemaps.dotlan.net/corp/{{ character.corporation_id }}" target="_blank">
+                                    {{ character.corporation_name }}
+                                </a>
+                            </td>
+                            <td class="text-center">
+                                {{ details.days }}
+                                </a>
+                            </td>                     
+                            <td class="text-center">{{ details.probed }}
+                            </td>
+                        </tr>  
+                    {% endfor %}			
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+		
+</div>
+
+    
+{% endblock %}
+
+{% block extra_javascript %}    
+{% endblock %}
+
+{% block extra_css %}    
+{% endblock %}
+
+{% block extra_script %}    
+{% endblock %}
